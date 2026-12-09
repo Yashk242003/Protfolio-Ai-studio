@@ -1033,11 +1033,11 @@ async function startServer() {
     });
   }
 
-  const PORT = 3000;
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Portfolio server running on http://0.0.0.0:${PORT}`);
-  });
-}
+  const PORT = Number(process.env.PORT) || 3000;
+
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Portfolio server running on port ${PORT}`);
+});
 
 startServer().catch((err) => {
   console.error('Failed to start server:', err);
